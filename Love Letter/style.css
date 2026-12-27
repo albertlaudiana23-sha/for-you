@@ -1,0 +1,155 @@
+:root{
+    --coral: #d97b73;
+    --red: #e23b4e;
+    --pink-light: #f9e2e0;
+    --pink-bg: #f8ecec;
+
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Courier New", monospace;
+}
+body{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffd6d6, #fff2f2);
+    overflow: hidden;
+    position: relative;
+}
+/* Floating hearts background */
+body::before
+body::after{
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.window{
+    background: rgb(245, 143, 245);
+    border: 5px solid purple;
+    border-radius: 12px;
+    width: 420px;
+    max-width: 90vw;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 15);
+    position: relative;
+    z-index: 10;
+}
+.title-bar{
+    background: #fcd9d7;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--coral);
+    border-radius: 8px 8px 0 0;
+}
+.window-title{
+    font-weight: bold;
+    font-size: 18px;
+    color: #8c4a44;
+}
+.window-buttons{
+    display: flex;
+    gap: 8px;
+}
+.btn{
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    background: rgb(245, 143, 245);
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color:black;
+}
+.heart-nav{
+    text-align: center;
+    padding: 10px;
+    background: rgb(245, 143, 245);
+    border-bottom: 2px solid #e8c8c6;
+    font-size: 14px;
+}
+.title{
+    text-align: center;
+    padding: 25px 15px 10px;
+    font-size: 22px;
+    color: #5c2e2a;
+    line-height: 1.4;  
+}
+.cat-container {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0 20px;
+}
+#cat{
+    width: 140px;
+    height: 140px;
+    image-rendering: pixelated;
+}
+.buttons{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 0 20px 35px;
+    position: relative;
+}
+button{
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 12px 30px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.btn-no{
+    background: #fff;
+    border: 3px solid purple;
+    color: purple;
+    position: relative;
+    left: -30px;
+    top: 0px;
+    transition: left 0.15 ease-in;
+    z-index: 5;
+}
+.btn-yes{
+    background: #fff;
+    border: 3px solid purple;
+    color: purple;
+    padding: 15px 40px;
+    position: relative;
+    z-index: 1;
+}
+.btn-yes:hover{
+    background: purple;
+    color: white;
+}
+.btn-no:hover{
+    background: var(--red);
+    color: white;
+}
+/* Rain hearts*/
+.heart-rain{
+    position: fixed;
+    font-size: 20px;
+    color: var(--red);
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 0;
+}
+@keyframes fall{
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+    100%{
+        transform: translateY(110vh)rotate(720deg);
+        opacity: 0;
+    }
+}
